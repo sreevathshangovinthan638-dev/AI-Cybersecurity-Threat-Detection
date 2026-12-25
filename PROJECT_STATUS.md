@@ -6,7 +6,7 @@ Built locally after the source search. No live traffic capture or probing.
 
 ## Evidence
 
-1 automated test methods passed locally. Streamlit dashboard opened locally. [Browser capture](app/preview.png).
+2 automated test methods passed locally. Streamlit dashboard opened locally. [Browser capture](app/preview.png).
 
 Streamlit AppTest, four model evaluations, probability bounds and attribution output. Edge logged a result and displayed the report control.
 
@@ -17,3 +17,7 @@ Modern traffic validation, temporal drift, calibration, authenticated multi-user
 ## Resume description
 
 Compared tree, linear and anomaly models on historical traffic with held-out metrics and per-record Tree SHAP explanations.
+
+## Follow-up verification
+
+Score a record and filter history to flagged events. New JSON reports include data origin and feature contributions. A missing-value test exercises imputation and a high-volume anomaly.

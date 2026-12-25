@@ -21,6 +21,18 @@ upload = st.file_uploader(
 if upload:
     try:
         df = pd.read_csv(upload, nrows=30001)[df.columns]
+        if name == "reviews":
+            df["text"] = df.text.fillna("").astype(str)
+            df = df[df.text.str.strip().ne("")]
+        else:
+            for col in df.columns[:-1]:
+                df[col] = pd.to_numeric(df[col], errors="coerce").replace(
+                    [float("inf"), float("-inf")], float("nan")
+                )
+                if df[col].isna().all():
+                    raise ValueError()
+        if not cyber and set(df.label.dropna().astype(str)) != {"0", "1"}:
+            raise ValueError()
         if len(df) > 30000 or df.label.nunique() > 30:
             raise ValueError()
     except Exception:
@@ -54,7 +66,9 @@ with st.form("record"):
     else:
         cols = st.columns(3)
         row = {
-            k: cols[i % 3].number_input(k, value=float(df[k].median()))
+            k: cols[i % 3].number_input(
+                k, value=float(pd.to_numeric(df[k], errors="coerce").fillna(0).median())
+            )
             for i, k in enumerate(df.columns[:-1])
         }
     if st.form_submit_button("Score and log"):
@@ -79,12 +93,15 @@ with st.form("record"):
             st.write(record)
         st.metric("Suspicious probability estimate", f"{result['risk']:.1%}")
         st.write("Predicted class", result["category"])
-        if (
+        record["alert"] = bool(
             result["risk"] >= 0.5
             or result["anomaly"]
             or record.get("duplicate")
             or record.get("repeated")
-        ):
+        )
+        record["evidence"] = {str(k): round(float(v), 5) for k, v in weights.items()}
+        record["source"] = "operator CSV" if upload else "bundled sample"
+        if record["alert"]:
             st.warning("Flag for human review")
         st.caption(
             "Tree SHAP · raw margin contributions, predicted class for multiclass and class 1 for binary"

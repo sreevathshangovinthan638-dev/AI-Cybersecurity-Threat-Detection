@@ -32,3 +32,18 @@ class TestApp(unittest.TestCase):
                 app.checkbox[1].check().run()
                 self.assertTrue(app.error)
                 self.assertFalse(app.exception)
+
+    def test_missing_fields_and_anomaly(self):
+        import pandas as pd
+        import numpy as np
+        from engine import fit, predict
+        data=pd.read_csv("traffic.csv")
+        data.loc[::7,"duration"]=np.nan
+        trained=fit(data,"normal")
+        row=data.drop(columns="label").iloc[[0]].copy()
+        row["duration"]=np.nan
+        row["src_bytes"]=1e9
+        row["count"]=500
+        result,weights=predict(row,trained)
+        self.assertTrue(result["anomaly"] or result["risk"]>=.5)
+        self.assertTrue(np.isfinite(weights).all())

@@ -57,3 +57,7 @@ Stratified 75/25 split with seed 42. Numeric imputation and scaling or text TF-I
 
 
 See [project status](PROJECT_STATUS.md) for verification boundaries and remaining work.
+
+## Follow-up verification
+
+Score a record and filter history to flagged events. New JSON reports include data origin and feature contributions. A missing-value test exercises imputation and a high-volume anomaly.
