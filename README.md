@@ -1,5 +1,7 @@
 # Threat monitor
 
+[Live demo](https://sv638-threats.onrender.com) · [GitHub](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start. [Verification](PROJECT_STATUS.md)
+
 Compare defensive classifiers on historical network records and inspect an individual observation.
 
 ![Verified local screen](app/preview.png)

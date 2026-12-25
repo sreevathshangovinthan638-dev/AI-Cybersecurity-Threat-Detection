@@ -1,6 +1,8 @@
-# Threat monitor · local validation
+# Threat monitor · verification
 
-**In progress.** [GitHub](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection) · Local execution only · Hosted deployment pending.
+[Live demo](https://sv638-threats.onrender.com) · [GitHub](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start.
+
+Scored an observation and verified evidence in the JSON export. [Hosting guide](DEPLOYMENT.md)
 
 Built locally after the source search. No live traffic capture or probing.
 
@@ -22,6 +24,3 @@ Compared tree, linear and anomaly models on historical traffic with held-out met
 
 Score a record and filter history to flagged events. New JSON reports include data origin and feature contributions. A missing-value test exercises imputation and a high-volume anomaly.
 
-## Deployment preparation
-
-[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.
