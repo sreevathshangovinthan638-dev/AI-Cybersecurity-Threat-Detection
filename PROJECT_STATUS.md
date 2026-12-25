@@ -21,3 +21,7 @@ Compared tree, linear and anomaly models on historical traffic with held-out met
 ## Follow-up verification
 
 Score a record and filter history to flagged events. New JSON reports include data origin and feature contributions. A missing-value test exercises imputation and a high-volume anomaly.
+
+## Deployment preparation
+
+[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.

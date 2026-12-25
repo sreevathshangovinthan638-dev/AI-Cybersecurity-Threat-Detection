@@ -15,7 +15,7 @@ else:
     )
     name = st.radio("Dataset", ["reviews", "transactions"], horizontal=True)
 df = pd.read_csv(name + ".csv")
-upload = st.file_uploader(
+upload = None if PUBLIC else st.file_uploader(
     "Optional authorized labelled CSV · " + ", ".join(df.columns), type="csv"
 )
 if upload:
@@ -46,7 +46,14 @@ def train(data):
 
 
 try:
-    bundle = train(df)
+    if PUBLIC:
+        import joblib
+        @st.cache_resource
+        def shipped(kind):
+            return joblib.load(kind+".joblib")
+        bundle=shipped(name)
+    else:
+        bundle=train(df)
 except ValueError as e:
     st.error(str(e))
     st.stop()
@@ -107,7 +114,7 @@ with st.form("record"):
             "Tree SHAP · raw margin contributions, predicted class for multiclass and class 1 for binary"
         )
         st.bar_chart(weights)
-history(record)
+saved=history(record)
 if not cyber:
     with closing(sqlite3.connect("events.sqlite3")) as db, db:
         events = pd.DataFrame(
