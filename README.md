@@ -5,7 +5,7 @@
 
 [![Checks](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection/actions/workflows/verify-app.yml/badge.svg)](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection/actions/workflows/verify-app.yml) [![Pages](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection/actions/workflows/pages.yml/badge.svg)](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection/actions/workflows/pages.yml)
 
-**Streamlit · Python · XGBoost · scikit-learn**
+**GitHub Pages · JavaScript · XGBoost · scikit-learn**
 
 Labelled CSV → Validation → Training → Risk review → JSON
 

@@ -1,10 +1,12 @@
 # Threat monitor · master implementation guide
 
+**26 December 2026 · Public runtime** — The public [browser app](pages/index.html) runs on GitHub Pages without Render calls. History stays in the tab. The Python implementation remains available locally for comparison. Render instructions below refer to the previous deployment. For model updates run python build_models.py and python export_browser.py from app. Compare model outputs before publishing.
+
 [Overview](README.md) · [Architecture](#architecture) · [Setup](#local-setup) · [Checks](#checks) · [Release](#release) · [Source map](#source-map)
 
 Compare defensive classifiers on historical network records and inspect an individual observation.
 
-**Reference revision** [8c227103](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection/tree/8c2271035b0727891b34ecad63b3bb21116ba093) · Streamlit · Python · XGBoost · scikit-learn
+**Reference revision** [8c227103](https://github.com/sreevathshangovinthan638-dev/AI-Cybersecurity-Threat-Detection/tree/8c2271035b0727891b34ecad63b3bb21116ba093) · GitHub Pages · JavaScript · XGBoost · scikit-learn
 
 ## Reproduce the reference
 
@@ -99,7 +101,7 @@ Score a record and filter history to flagged events. New JSON reports include da
 ## Release
 
 1. Run the local tests above. [Application CI](.github/workflows/verify-app.yml) and [Pages](.github/workflows/pages.yml) run independently. A successful static deployment alone cannot verify the backend.
-2. The [Pages entry](pages/index.html) redirects to a Streamlit service. Build the CPU image from app/Dockerfile. Check /_stcore/health, submit an event and parse its download. Update the redirect after verifying the destination.
+2. The [Pages entry](pages/index.html) runs directly in the browser. The following Streamlit steps apply only to the legacy fallback. Build the CPU image from app/Dockerfile. Check /_stcore/health, submit an event and parse its download. Update the redirect after verifying the destination.
 3. Follow [deployment settings](DEPLOYMENT.md). Replace original account names and service addresses in a fork. Keep secrets outside Git and use fictional inputs only.
 4. Open [the demo](https://sreevathshangovinthan638-dev.github.io/AI-Cybersecurity-Threat-Detection/) and repeat the walkthrough. If a release fails, redeploy the last passing revision and compatible configuration. Back up data before migrations. Code rollback alone cannot undo database changes.
 
